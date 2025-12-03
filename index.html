@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Followers Store Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8uR4dGSSiXek3sR0G9T03gE6Wp0I6eN7c6z9s0F2LzG2/uG2Q2R2E2D2W2A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="assets/css/style.css">
+ <link rel="icon" type="image/png" href="/images/logo.png">
+<link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+      crossorigin="anonymous" 
+      referrerpolicy="no-referrer" />
+</head>
+<body>
+    <header class="main-header">
+    <div class="logo-area">
+        <button class="menu-btn navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#customDarkOffcanvas">
+            <i class="fas fa-bars"></i>
+        </button>
+        <span class="store-name">Followers Store</span>
+    </div>
+    <div class="profile-icon">
+        <img src="images/logo-header.png" alt="Profile Icon">
+    </div>
+</header>
+
+<div class="offcanvas offcanvas-end custom-sidebar" tabindex="-1" id="customDarkOffcanvas">
+    <div class="offcanvas-header custom-offcanvas-header">
+        <h5 class="offcanvas-title">القائمة الرئيسية</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0 d-flex flex-column">
+            <ul class="navbar-nav custom-nav-list flex-grow-1">
+                <li class="nav-item"><a class="nav-link" href="index.html">تسجيل الدخول</a></li>
+                <li class="nav-item"><a class="nav-link" href="project/singup.html">إنشاء الحساب</a></li>
+                <li class="nav-item"><a class="nav-link" href="project/services.html">الخدمات</a></li>
+                <li class="nav-item"><a class="nav-link" href="project/blog.html">مدونة</a></li>
+                <li class="nav-item"><a class="nav-link" href="project/notifications.html">الإشعارات</a></li>
+                <li class="nav-item"><a class="nav-link" href="project/rechage.html">الرصيد</a></li>
+                <li class="nav-item"><a class="nav-link" href="project/terms.html">شروط الخدمة</a></li>
+                <li class="nav-item"><a class="nav-link" href="project/privacy.html">سياسة الخصوصية</a></li>
+                <li class="nav-item"><a class="nav-link" href="project/account-management.html">إدارة الحساب</a></li>
+            </ul>
+        <div class="sidebar-footer-input p-3 mt-auto">
+            <label for="pass-input" class="form-label">أدخل كلمة المرور الخاصة بك</label>
+            <input type="password" id="pass-input" class="form-control" placeholder="******">
+            <button class="btn btn-sm w-100 mt-2 sidebar-footer-btn">تأكيد</button>
+        </div>
+    </div>
+</div>
+    <main class="auth-container">
+        <div class="main-title-section">
+            <h1 class="main-title-header">المنصة رقم 1 عربياً لخدمات التسويق الالكتروني</h1>
+            <p class="main-title-sub">جميع خدمات التواصل الاجتماعي في مكان واحد</p>
+            <div class="avatars-row">
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle"></i>
+                <i class="fas fa-user-circle"></i>
+                <span>انضم الى +150 ألف عميل</span>
+            </div>
+        </div>
+        
+        <div class="auth-card login-form-card">
+            <h2>تسجيل الدخول</h2>
+            
+            <form class="auth-form">
+                <label for="email-input" class="input-label">البريد الإلكتروني</label>
+                <div class="input-group-form">
+                    <input type="email" id="email-input" placeholder="أدخل بريدك الإلكتروني" required class="auth-input">
+                </div>
+
+                <label for="password-input" class="input-label">كلمة المرور</label>
+                <div class="input-group-form">
+                    <input type="password" id="password-input" placeholder="أدخل كلمة المرور الخاصة بك" required class="auth-input">
+                </div>
+                
+                <button type="submit" class="submit-btn orange-bg-btn">تسجيل الدخول</button>
+                
+                <div class="form-links-login">
+                    <a href="project/forgot-password.html" class="forgot-pass-link">نسيت كلمة السر؟</a>
+                    <a href="project/singup.html" class="register-link">ليس لديك حساب؟ **سجل الآن**</a>
+                </div>
+            </form>
+        </div>
+    </main>
+<section class="social-bar">
+    <p>كل تطبيقاتك المفضلة في مكان واحد</p>
+    <div class="social-icons">
+        <div class="social-box tiktok">
+            <i class="fab fa-tiktok"></i>
+        </div>
+
+        <div class="social-box twitter">
+            <i class="fab fa-twitter"></i>
+        </div>
+
+        <div class="social-box x-twitter">
+            <i class="fa-brands fa-x-twitter"></i>
+        </div>
+
+        <div class="social-box telegram">
+            <i class="fab fa-telegram-plane"></i>
+        </div>
+
+        <div class="social-box youtube">
+            <i class="fab fa-youtube"></i>
+        </div>
+
+        <div class="social-box snapchat">
+            <i class="fab fa-snapchat-ghost"></i>
+        </div>
+
+        <div class="social-box facebook">
+            <i class="fab fa-facebook-f"></i>
+        </div>
+
+        <div class="social-box instagram">
+            <i class="fab fa-instagram"></i>
+        </div>
+    </div>
+</section>
+<section class="stats-grid">
+    <div class="stat-box">
+        <h3>إجمالي الخدمات</h3>
+        <div class="number">1672 خدمة</div>
+        <img src="images/slide3.png" alt="الخدمات" class="bg-icon"> 
+    </div>
+    <div class="stat-box">
+        <h3>عدد المستخدمين</h3>
+        <div class="number">+1500 مستخدم</div>
+        <img src="images/slide4.png" alt="المستخدمين" class="bg-icon">
+    </div>
+    <div class="stat-box">
+        <h3>إجمالي الطلبات</h3>
+        <div class="number">1560 طلب</div>
+        <img src="images/slide1.png" alt="الطلبات" class="bg-icon">
+    </div>
+    <div class="stat-box">
+        <h3>طلبات مكتملة</h3>
+        <div class="number">985 طلب</div>
+        <img src="images/slide2.png" alt="مكتملة" class="bg-icon">
+    </div>
+</section>
+ <section class="features-section">
+        <h2 class="section-header">ما يميزنا</h2>
+        <div class="features-row">
+
+            <div class="feature-item instant-speed">
+                <div class="feature-circle">
+                    <i class="fas fa-bolt"></i> </div>
+                <h3>سرعة تنفيذ فورية</h3>
+                <p>يتم بدء طلبك خلال لحظات لضمان أفضل تجربة وأسرع ناتج بدون أي تأخير.</p>
+            </div>
+
+            <div class="feature-item guaranteed-quality">
+                <div class="feature-circle">
+                    <i class="fas fa-check-circle"></i> </div>
+                <h3>جودة وخدمات مضمونة</h3>
+                <p>نوفر خدمات حقيقية وثابتة بجودة عالية تحافظ على حساباتك وتزيد تفاعلك بشكل آمن.</p>
+            </div>
+            
+            <div class="feature-item competitive-prices">
+                <div class="feature-circle">
+                    <i class="fas fa-tags"></i> </div>
+                <h3>أسعار تنافسية</h3>
+                <p>أسعار مناسبة مع عروض حصرية باستمرار تناسب الأفراد والشركات.</p>
+            </div>
+
+        </div>
+    </section>
+
+<section class="services-section">
+    <h2 class="section-header">خدماتنا</h2>
+    
+    <p class="service-intro-text">نوفر لك أفضل خدمات السوشيال ميديا لزيادة التفاعل، رفع المصداقية، ونمو حساباتك بسرعة وأمان.</p>
+
+    <div class="social-icons-services">
+        <div class="social-box tiktok" data-target="card-tiktok"><i class="fab fa-tiktok"></i></div>
+        <div class="social-box twitter" data-target="card-twitter"><i class="fab fa-twitter"></i></div>
+        <div class="social-box x-twitter" data-target="card-x"><i class="fa-brands fa-x-twitter"></i></div>
+        <div class="social-box telegram" data-target="card-telegram"><i class="fab fa-telegram-plane"></i></div>
+        <div class="social-box youtube" data-target="card-youtube"><i class="fab fa-youtube"></i></div>
+        <div class="social-box snapchat" data-target="card-snapchat"><i class="fab fa-snapchat-ghost"></i></div>
+        <div class="social-box facebook" data-target="card-facebook"><i class="fab fa-facebook-f"></i></div>
+        <div class="social-box instagram active" data-target="card-instagram"><i class="fab fa-instagram"></i></div>
+    </div>
+    
+    
+    <div class="service-carousel-container" id="service-carousel-container">
+        
+        <div class="service-card" id="card-instagram"> 
+            <div class="service-card-content">
+                <div class="service-icon-box"><i class="fab fa-instagram"></i></div>
+                <div class="service-info">
+                    <h3>خدمات Instagram</h3>
+                    <p>نقدم لك مجموعة قوية ومتنوعة من خدمات Instagram التي تساعدك على بناء حضور قوي وموثوق على المنصة الأكثر شعبية في العالم. سواء كنت صاحب مشروع، مؤثر أو حتى مستخدم عادي عايز يطور حسابه، خدماتنا مصممة لتضمن لك زيادة حقيقية في التفاعل، انتشار أسرع، ونتائج ملحوظة في وقت قصير.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="service-card" id="card-tiktok"> 
+            <div class="service-card-content">
+                <div class="service-icon-box"><i class="fab fa-tiktok"></i></div>
+                <div class="service-info">
+                    <h3>خدمات TikTok</h3>
+                    <p>احصل على آلاف المشاهدات والمتابعين الحقيقيين والآمنين لحسابك في تيك توك. نعزز ظهور فيديوهاتك في صفحات "لك" (For You Page) لضمان أقصى وصول وانتشار لمحتواك بسهولة وفعالية عالية.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="service-card" id="card-x"> 
+            <div class="service-card-content">
+                <div class="service-icon-box"><i class="fa-brands fa-x-twitter"></i></div>
+                <div class="service-info">
+                    <h3>خدمات X / Twitter</h3>
+                    <p>طور حسابك على X (تويتر سابقاً) بزيادة التفاعل على التغريدات، وتوفير متابعين حقيقيين، وزيادة وصول الإعلانات. خدماتنا تضمن لك مصداقية عالية ومكانة قوية في عالم التغريدات السريعة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="service-card" id="card-youtube"> 
+            <div class="service-card-content">
+                <div class="service-icon-box"><i class="fab fa-youtube"></i></div>
+                <div class="service-info">
+                    <h3>خدمات YouTube</h3>
+                    <p>انشر قناتك ومقاطع الفيديو الخاصة بك من خلال خدماتنا لزيادة المشاهدات الحقيقية والمشتركين. نساعدك في تحقيق شروط الربح بأسرع وقت ونضمن لك نمواً مستمراً وثابتاً في المحتوى المرئي.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <div class="carousel-controls-container">
+        <div class="arrow-nav right-arrow" onclick="moveCarousel(-1)"><i class="fas fa-chevron-right"></i></div>
+        <div class="arrow-nav left-arrow" onclick="moveCarousel(1)"><i class="fas fa-chevron-left"></i></div>
+        
+        <div class="carousel-dots" id="carousel-dots">
+            </div>
+    </div>
+</section>
+
+<section class="payment-section">
+    <h2 class="section-header">طرق الدفع</h2>
+    
+    <p class="payment-intro-text">
+        نوفر مجموعة آمنة من طرق الدفع التي تناسب الجميع، بحيث تقدر تنفذ طلباتك بسهولة وسرعة من أي مكان. جميع عمليات الدفع محمية بتقنيات أمان عالية لضمان راحتك وثقتك التامة أثناء الشراء.
+    </p>
+
+    <div class="payment-logos">
+        <div class="pay-logo big-logo">
+            <i class="fab fa-google-pay" style="color:#000; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fab fa-cc-mastercard" style="color:#eb001b; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fab fa-cc-visa" style="color:#1a1f71; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fas fa-dollar-sign" style="color:#6772e5; font-size:1.8rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fab fa-cc-paypal" style="color:#003087; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fab fa-cc-apple-pay" style="color:#000; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo pay-circle-icon">
+            <i class="fas fa-money-check-alt" style="color:#555; font-size:1.8rem;"></i>
+        </div>
+
+        <div class="pay-logo big-logo">
+            <i class="fas fa-waveform" style="color:#000; font-size:1.8rem;"></i>
+        </div>
+
+
+        <div class="pay-logo small-logo skrill-bg">
+            <i class="fas fa-s" style="color:white; font-size:1.5rem;"></i>
+        </div>
+        
+        <div class="pay-logo small-logo trustly-bg">
+            <i class="fas fa-t" style="color:white; font-size:1.5rem;"></i>
+        </div>
+        
+        <div class="pay-logo small-logo payoneer-bg">
+            <i class="fas fa-p" style="color:white; font-size:1.5rem;"></i>
+        </div>
+        
+    </div>
+</section>
+<section class="results-section">
+    <h2 class="section-header">النتائج</h2>
+    
+    <div class="result-card">
+        
+        <div class="toggle-switch">
+            <div class="toggle-btn active" data-view="after">بعد</div>
+            <div class="toggle-btn inactive" data-view="before">قبل</div>
+        </div>
+        
+        <div class="stats-counter-row">
+            <div class="counter-box side">
+                <h4>268</h4>
+                <p>يتابع</p>
+            </div>
+            
+            <div class="counter-box main">
+                <h4 class="highlight-number">5,659,00</h4>
+                <p>متابع</p>
+            </div>
+            
+            <div class="counter-box side">
+                <h4>565</h4>
+                <p>منشور</p>
+            </div>
+        </div>
+        
+        <div class="account-info">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i> 
+            </div>
+            <h5 class="account-name">Mgs13</h5>
+        </div>
+        
+        <div class="account-description">
+            <p>
+                متخصص في تقديم خدمات احترافية تساعدك تطور وتنجح - جودة عالية - تنفيذ سريع - اهتمام بكل التفاصيل. هدفي إنك تحصل على أفضل نتيجة ممكنة.
+            </p>
+            <a href="https://www.Mgs13413.com" class="account-link">www.Mgs13413.com</a>
+        </div>
+        
+    </div>
+</section>
+
+<section class="reviews-section">
+    <h2 class="section-header">آراء العملاء</h2>
+
+    <p class="section-intro-text">
+        نفتخر بثقة العملاء في خدماتنا، وهذه بعض تجاربهم الحقيقية التي تعكس جودة العمل وسرعة التنفيذ ورضاهم الكامل عن النتائج.
+    </p>
+
+    <div class="review-card">
+        
+        <div class="user-info">
+            <div class="review-content">
+                <p class="review-text">الخدمة ممتازة جداً! التنفيذ كان سريع وجودة التفاعل عالية جداً. أكيد مش آخر تعامل.</p>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="client-details">
+            <div class="user-avatar">
+                <img src="https://i.pravatar.cc/150?img=68" alt="صورة العميل 1">
+            </div>
+            <div class="client-meta">
+                <p class="client-name">عميل 1</p>
+                <p class="client-date">منذ يومين</p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="review-card">
+        
+        <div class="user-info">
+            <div class="review-content">
+                <p class="review-text">حقيقي فرق كبير في حسابي بعد ما استخدمت الخدمة. دعم سريع وتعامل محترم.</p>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="client-details">
+            <div class="user-avatar">
+                <img src="https://i.pravatar.cc/150?img=47" alt="صورة العميلة 2">
+            </div>
+            <div class="client-meta">
+                <p class="client-name">عميلة 2</p>
+                <p class="client-date">منذ أسبوع</p>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="review-card">
+        
+        <div class="user-info">
+            <div class="review-content">
+                <p class="review-text">طلبت زيادة متابعين وتم التنفيذ خلال دقائق بدون أي مشاكل. أنصح بالتعامل.</p>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="client-details">
+            <div class="user-avatar placeholder-avatar">
+                <i class="fas fa-user"></i> 
+            </div>
+            <div class="client-meta">
+                <p class="client-name">عميل 3</p>
+                <p class="client-date">منذ شهر</p>
+            </div>
+        </div>
+        
+    </div>
+
+    <button class="add-review-btn">
+        أضف تقييم +
+    </button>
+</section>
+
+<footer class="footer-cta">
+    
+    <div class="cta-card">
+        <h2>ابدأ الآن</h2>
+        <p>
+            جهز حسابك للانطلاق! سجل الآن وابدأ في استخدام خدماتنا بسهولة. بمجرد إنشاء حسابك هتقدر تطلب الخدمات، تتابع طلباتك، وتستفيد من أسرع تنفيذ وأفضل جودة.
+        </p>
+        <button class="btn-start">سجل الآن !</button>
+    </div>
+
+    <div class="footer-content">
+        
+        <div class="store-details">
+            <h4 class="store-name">Followers Store</h4>
+            <p class="tools-text">
+                كل أدواتك الرقمية تحت سقف واحد. إدارة جميع حساباتك من مكان واحد. تجربة تواصل موحدة لكل منصاتك.
+            </p>
+        </div>
+        
+        <div class="contact-section">
+            <p class="contact-header">تواصل معنا</p>
+            
+            <div class="social-icons">
+                <i class="fab fa-telegram-plane"></i>
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+            </div>
+            
+            <a href="support.html" class="support-btn">
+                تواصل مع الدعم الفني <i class="fas fa-question-circle"></i>
+            </a>
+        </div>
+        
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

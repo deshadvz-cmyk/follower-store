@@ -1,0 +1,125 @@
+    /* تنسيقات صفحة سجل الطلبات - محسّنة للهاتف */
+
+/* افتراض أن المتغيرات (CSS Variables) معرفة في ملف style.css */
+
+.page-content {
+    padding: 15px;
+    background: var(--bg-light-gradient);
+    min-height: 100vh;
+    direction: rtl; /* ضمان الاتجاه من اليمين لليسار */
+}
+
+.page-title {
+    font-size: 1.6em; /* أصغر قليلاً للهاتف */
+    font-weight: 700;
+    text-align: center; /* العنوان الرئيسي في الصورة مركزي */
+    margin-bottom: 25px;
+}
+
+.intro-text {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* مجموعات الفلترة */
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    /* محاذاة لليمين كما في الصورة */
+    justify-content: flex-end; 
+}
+
+.filter-btn, .service-btn, .date-btn {
+    padding: 8px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--light-purple);
+    transition: all 0.2s ease;
+    white-space: nowrap; /* مهم للهاتف */
+}
+
+/* الأزرار النشطة */
+.filter-btn.active, .date-btn.active {
+    background-color: var(--primary-orange) !important;
+    color: var(--white) !important;
+    border-color: var(--primary-orange) !important;
+    box-shadow: 0 2px 5px rgba(255, 127, 0, 0.5);
+}
+
+.service-type .service-btn.active {
+    background-color: var(--primary-purple) !important;
+    color: var(--white) !important;
+    border-color: var(--primary-purple) !important;
+    box-shadow: 0 2px 5px rgba(123, 31, 162, 0.5);
+}
+
+/* جدول سجل الطلبات (تنسيق يتناسب مع الشاشة الصغيرة) */
+.order-table-container {
+    overflow-x: auto; /* مهم جداً لتمرير الجدول أفقياً على الهاتف */
+    margin-top: 30px;
+    border-radius: var(--radius-box);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.order-table {
+    width: 600px; /* تحديد عرض أكبر للجدول لضمان وضوح الأعمدة */
+    min-width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 0.85em;
+}
+
+.order-table thead th {
+    background-color: var(--primary-purple);
+    color: var(--white);
+    padding: 10px 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.order-table tbody td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #eee;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+/* شارات الحالة داخل الجدول */
+.status-badge {
+    padding: 5px 8px;
+    font-size: 0.75em;
+    font-weight: bold;
+    display: inline-block;
+    min-width: 60px;
+    text-align: center;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+/* ألوان شارات الحالة */
+.status-badge.pending {
+    background-color: var(--primary-orange);
+    color: var(--white);
+}
+.status-badge.completed {
+    background-color: var(--highlight-green);
+    color: var(--white);
+}
+.status-badge.cancelled {
+    background-color: var(--primary-purple); /* كما في الصورة */
+    color: var(--white);
+}

@@ -1,0 +1,25 @@
+
+        .order-form-container .register-header-title {
+            text-align: right;
+            padding: 20px;
+        }
+        .order-form-container .register-header-title .main-title-header {
+            font-size: 1.6rem;
+            text-align: right;
+        }
+        .order-form-container .register-header-title .main-title-sub {
+            text-align: right;
+        }
+        /* حقول القراءة فقط (تظهر بلون بنفسجي فاتح) */
+        .auth-input.readonly-field {
+            background-color: #7b439c; /* بنفسجي فاتح */
+            color: white;
+            opacity: 0.9;
+            pointer-events: none; /* لمنع التعديل */
+        }
+        .auth-input.readonly-field::placeholder {
+            color: #e0e0e0;
+        }
+        .order-submit-btn {
+            margin-top: 30px;
+        }

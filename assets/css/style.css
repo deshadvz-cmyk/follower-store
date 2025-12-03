@@ -1,0 +1,1332 @@
+/* --- 0. المتغيرات والثوابت الأساسية (مجموعة واحدة موحدة) --- */
+:root {
+    /* الألوان الأساسية */
+    --primary-purple: #7b1fa2;          /* البنفسجي الأساسي (للعناوين والأزرار البنفسجية) */
+    --light-purple: #a872cc;            /* بنفسجي فاتح للنصوص الثانوية والظلال */
+    --primary-orange: #ff7f00;          /* البرتقالي الأساسي (لأزرار الإجراء والـ CTA) */
+    --highlight-green: #2ecc71;         /* لون تمييز للأرقام الكبيرة */
+    --text-dark: #333;                  /* لون النصوص الداكنة */
+    --white: #ffffff;
+    --navbar-bg: #1a1a1a;               /* خلفية النافبار الداكنة والفوتر */
+    --form-bg: #7b1fa2;                 /* خلفية بطاقة تسجيل الدخول */
+
+    /* التدرجات اللونية */
+    --purple-gradient: linear-gradient(135deg, #7a1ba8 0%, #4a0072 100%);
+    --orange-gradient: linear-gradient(90deg, #ff9d00 0%, #ff6a00 100%);
+    --bg-light-gradient: linear-gradient(180deg, #fdfaff 0%, #ffffff 100%); /* خلفية جسم الصفحة */
+
+    /* الأشكال والزوايا */
+    --radius-lg: 15px;
+    --radius-md: 10px;
+    --radius-pill: 50px;
+    --radius-box: 15px;
+}
+
+/* --- 0. التنسيقات العامة والـ Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif; /* يجب التأكد من ربط هذا الخط */
+    background: var(--bg-light-gradient);
+    color: var(--text-dark);
+    direction: rtl;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+.section-header {
+    color: var(--primary-purple); 
+    font-weight: 800;
+    font-size: 2.2rem; 
+    margin-bottom: 40px;
+}
+
+/* ======================================================= */
+/* --- 1. الهيدر (Header) والقائمة الجانبية (Offcanvas) --- */
+/* ======================================================= */
+/*
+================================
+1. تحديد الحركات (Keyframes) - بثبات أقوى
+================================
+*/
+
+/* حركة الهبوط من الأعلى */
+@keyframes flyInFromTop {
+    /* بداية الحركة: غير مرئي وبعيد جدًا للأعلى */
+    0% {
+        opacity: 0;
+        transform: translateY(-200px); /* زيادة المسافة من 100px إلى 200px لقوة التأثير */
+    }
+    /* نهاية الحركة: مرئي تمامًا وفي مكانه الطبيعي (translateY(0)) */
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* حركة الانزلاق من اليمين (مناسب لتصميم RTL) */
+@keyframes slideInFromRight {
+    /* بداية الحركة: غير مرئي وبعيد جدًا لليمين */
+    0% {
+        opacity: 0;
+        transform: translateX(200px); /* زيادة المسافة من 100px إلى 200px لقوة التأثير */
+    }
+    /* نهاية الحركة: مرئي تمامًا وفي مكانه الطبيعي (translateX(0)) */
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/*
+================================
+2. الحالات الأولية للعناصر قبل الحركة
+================================
+*/
+/* هذا الكلاس سيتم إضافته مبدئيًا لكل عنصر مستهدف بواسطة JavaScript */
+.initial-hidden {
+    opacity: 0 !important;
+    /* نستخدم الآن فقط الإخفاء الأولي، الحركة القوية تبدأ في keyframes */
+    transition: none !important; 
+}
+
+
+/*
+================================
+3. كلاسات الظهور (مجرد ما تُضاف، تبدأ الحركة)
+================================
+*/
+
+/* حركة الدخول من الأعلى */
+.animate-top-show {
+    /* استخدام cubic-bezier قوي لـ "Impact" عند الوصول */
+    animation: flyInFromTop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* حركة الدخول من اليمين */
+.animate-right-show {
+    /* استخدام cubic-bezier قوي لـ "Impact" عند الوصول */
+    animation: slideInFromRight 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+/* --- 1.1. تنسيق الهيدر (Header) --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--white); 
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+.main-header .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.main-header .store-name {
+    color: var(--primary-purple);
+    font-weight: 800;
+    font-size: 1.3rem;
+}
+.main-header .menu-btn {
+    color: var(--primary-purple);
+    font-size: 1.5rem;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+.main-header .profile-icon img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--primary-purple); 
+}
+
+/* --- 1.2. تنسيق النافبار الجانبي (Offcanvas) --- */
+.offcanvas.custom-sidebar {
+    background-color: var(--navbar-bg); 
+    width: 80%;
+    max-width: 350px;
+}
+.custom-offcanvas-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.custom-sidebar .offcanvas-title {
+    color: white !important;
+}
+.custom-sidebar .btn-close.text-reset {
+    filter: invert(1);
+    opacity: 1;
+}
+.custom-nav-list .nav-item {
+     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.custom-nav-list .nav-link {
+    color: white; 
+    padding: 15px 20px; 
+    text-align: right;
+    transition: background-color 0.2s, color 0.2s;
+}
+.custom-nav-list .nav-link:hover {
+    color: var(--primary-purple); 
+    background-color: rgba(255, 255, 255, 0.03);
+}
+.sidebar-footer-input {
+    background: #333;
+    padding: 15px;
+    border-radius: var(--radius-lg);
+    margin: 20px;
+}
+.sidebar-footer-input label {
+    color: white !important;
+    font-size: 0.8rem;
+}
+.sidebar-footer-input .form-control {
+    background-color: #444;
+    color: white;
+    text-align: right;
+}
+.sidebar-footer-input .btn {
+    background: #e78235 !important; /* لون برتقالي مختلف قليلاً في القائمة */
+    color: white !important;
+}
+
+/* ======================================================= */
+/* --- 2. محتوى تسجيل الدخول (Auth Container) --- */
+/* ======================================================= */
+.auth-container {
+    padding: 20px;
+    text-align: center;
+}
+.main-title-header {
+    color: var(--primary-purple);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+.main-title-sub {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+.avatars-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 10px;
+}
+.avatars-row i {
+    font-size: 1.7rem;
+    color: #ccc;
+    margin: 0 -5px;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+/* بطاقة تسجيل الدخول */
+.auth-card {
+    background: var(--form-bg); 
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px 20px;
+    max-width: 450px;
+    width: 100%;
+    margin: 30px auto;
+}
+.auth-card h2 {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.input-label {
+    display: block;
+    text-align: right;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    padding-right: 5px;
+}
+.auth-input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    text-align: right;
+    outline: none;
+}
+.submit-btn.orange-bg-btn {
+    background: var(--primary-orange); 
+    color: var(--white);
+    padding: 15px;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(255, 127, 0, 0.6);
+}
+.form-links-login {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+    text-align: center;
+}
+.form-links-login a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+.form-links-login .register-link {
+    font-weight: bold;
+}
+
+/* ======================================================= */
+/* --- 3. شريط التواصل الاجتماعي والإحصائيات --- */
+/* ======================================================= */
+
+/* --- شريط التواصل الاجتماعي --- */
+.social-bar {
+    text-align: center;
+    padding: 15px 0;
+    color: #888;
+}
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+.social-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.social-box:hover {
+    transform: scale(1.1);
+}
+.tiktok { background-color: #000000; }
+.twitter, .x-twitter { background-color: #000; }
+.telegram { background-color: #2AABEE; }
+.youtube { background-color: #FF0000; }
+.snapchat { background-color: #FFFC00; }
+.facebook { background-color: #1877F2; }
+.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+/* --- الإحصائيات (المربعات البنفسجية) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 0 20px;
+    margin-top: 20px;
+}
+.stat-box {
+    background: var(--primary-purple);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.stat-box h3 {
+    font-size: 1.5rem;
+    font-weight: bolder;
+    margin-bottom: 5px;
+    z-index: 2;
+}
+.stat-box .number {
+    font-size: 1rem;
+    font-weight: bold;
+    z-index: 2;
+    margin-bottom: 30px;
+}
+.stat-box .bg-icon {
+    opacity: 0.6;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%); 
+    width: 250px; 
+    height: 100px;
+    z-index: 1;
+}
+
+/* ======================================================= */
+/* --- 4. ما يميزنا (Features) --- */
+/* ======================================================= */
+.features-section {
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff, #f7f0ff);
+}
+.features-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    direction: rtl;
+}
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+    background-color: white;
+    border-radius: 50%; /* دائري */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    min-width: 280px;
+    max-width: 33.33%;
+    height: 280px; 
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.feature-item.guaranteed-quality {
+    min-width: 300px;
+    height: 300px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+.feature-circle {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    font-size: 32px;
+}
+.feature-item.instant-speed .feature-circle i { color: #32CD32; }
+.feature-item.guaranteed-quality .feature-circle i { color: #FF4500; }
+.feature-item.competitive-prices .feature-circle i { color: #FFD700; }
+
+.feature-item h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4b0082;
+    margin-bottom: 5px;
+}
+.feature-item p {
+    font-size: 0.9rem;
+    color: #777;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0 10px;
+    margin-top: 5px;
+}
+@media (max-width: 768px) {
+    .features-row {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .feature-item, .feature-item.guaranteed-quality {
+        min-width: 90%;
+        max-width: 90%;
+        height: auto;
+        border-radius: 20px; 
+        padding: 30px 20px;
+    }
+}
+
+/* ======================================================= */
+/* --- 5. خدماتنا (Services) --- */
+/* ======================================================= */
+.social-icons-services {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+.service-carousel-container {
+    width: 100%;
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    display: flex;
+    justify-content: flex-start;
+    padding-bottom: 30px;
+    scroll-snap-type: x mandatory;
+}
+.service-card {
+    min-width: 80%;
+    max-width: 80%;
+    scroll-snap-align: center; 
+    height: 500px; 
+    background: linear-gradient(135deg, #7b1fa2, #4a148c);
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 10px; 
+    box-sizing: border-box; 
+    transition: transform 0.3s, opacity 0.3s;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.service-carousel-container > .service-card:not(.active) {
+    opacity: 0.7;
+    transform: scale(0.95);
+}
+.arrow-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2); 
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: white; 
+    z-index: 20;
+}
+.left-arrow { right: 5px; }
+.right-arrow { left: 5px; }
+@media (max-width: 600px) {
+    .service-card {
+        min-width: 95%;
+        height: 450px;
+        margin: 0 5px;
+    }
+    .arrow-nav { display: none; }
+}
+
+
+/* ======================================================= */
+/* --- 6. النتائج (Results Before/After) --- */
+/* ======================================================= */
+.results-section {
+    text-align: center;
+    padding: 30px 20px;
+}
+.result-card {
+    background: white;
+    border-radius: var(--radius-box);
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    margin: 0 auto;
+}
+.toggle-switch {
+    display: inline-flex;
+    background: black; 
+    border-radius: var(--radius-pill);
+    margin-bottom: 30px;
+}
+.toggle-btn {
+    padding: 10px 30px;
+    border-radius: var(--radius-pill);
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+.toggle-btn.active {
+    background: var(--primary-orange);
+    color: white;
+}
+.toggle-btn.inactive {
+    color: white;
+    background: transparent;
+}
+.stats-counter-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.counter-box h4 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+.counter-box p {
+    font-size: 0.9rem;
+    color: #777;
+    margin: 0;
+}
+.counter-box .highlight-number {
+    color: var(--highlight-green);
+    font-size: 1.4rem;
+}
+.account-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-right: 15px;
+}
+.profile-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 0 0 5px white;
+}
+.account-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-left: auto; 
+}
+.account-description {
+    text-align: right;
+    padding: 0 15px;
+}
+.account-description p {
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+
+/* ======================================================= */
+/* --- 7. آراء العملاء (Reviews) --- */
+/* ======================================================= */
+.reviews-section {
+    padding: 30px 20px;
+    background: linear-gradient(180deg, #f7f0ff 0%, #ffffff 100%);
+    text-align: center;
+}
+.section-intro-text {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.review-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 15px auto;
+    max-width: 450px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.client-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex-shrink: 0;
+    width: 70px;
+    margin-top: 5px;
+}
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 5px;
+    border: 3px solid white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+.user-avatar.placeholder-avatar {
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 1.8rem;
+}
+.client-name {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: black;
+    margin: 0;
+}
+.client-date {
+    margin: 0;
+    font-size: 0.7rem;
+    color: #777;
+}
+.user-info {
+    flex-grow: 1;
+    text-align: right;
+}
+.review-text {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.stars {
+    color: #ffc107;
+    font-size: 1rem;
+    margin-top: 5px;
+}
+.add-review-btn {
+    background: var(--primary-purple);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+    box-shadow: 0 4px 15px rgba(123, 31, 162, 0.4);
+}
+.add-review-btn:hover {
+    background: #5a127a;
+}
+
+/* ======================================================= */
+/* --- 8. طرق الدفع (Payments) --- */
+/* ======================================================= */
+.payment-section {
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff, #f7f0ff);
+}
+.payment-intro-text {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 30px;
+    padding: 0 10px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+.payment-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); 
+    gap: 20px 15px; 
+    max-width: 700px; 
+    margin: 20px auto;
+}
+.pay-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1; 
+    transition: transform 0.2s;
+    height: 35px;
+}
+.pay-logo:hover {
+    transform: translateY(-2px);
+}
+.pay-logo.small-logo {
+    width: 65px;
+    height: 65px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin: 0 auto; 
+    padding: 0;
+    height: 65px;
+}
+.pay-logo.small-logo.skrill-bg { background-color: #88c83a; border-color: #88c83a; }
+.pay-logo.small-logo.trustly-bg { background-color: #0076a8; border-color: #0076a8; }
+.pay-logo.small-logo.payoneer-bg { background-color: black; border-color: black; }
+@media (max-width: 600px) {
+    .payment-logos {
+        gap: 15px 10px;
+        grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    }
+    .pay-logo { height: 28px; }
+    .pay-logo.small-logo {
+        width: 55px;
+        height: 55px;
+    }
+}
+
+/* ======================================================= */
+/* --- 9. الفوتر والدعوة لاتخاذ إجراء (Footer & CTA) --- */
+/* ======================================================= */
+.footer-cta {
+    padding: 20px;
+    padding-bottom: 40px;
+    background: var(--navbar-bg);
+    color: white;
+    text-align: center;
+}
+.cta-card {
+    background: var(--orange-gradient);
+    border-radius: 20px;
+    padding: 25px;
+    position: relative;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(255, 106, 0, 0.6);
+}
+.cta-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 900;
+    color: white;
+}
+.cta-card p {
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+.btn-start {
+    background: var(--primary-purple);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 12px;
+    font-weight: bold;
+    width: 80%;
+    max-width: 300px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(123, 31, 162, 0.7);
+}
+.btn-start:hover {
+    background: #5a127a;
+}
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+.store-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: white;
+}
+.tools-text {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.6;
+    max-width: 350px;
+    margin: 0 auto;
+}
+.contact-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+.contact-header {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    margin: 0;
+}
+.social-icons i {
+    color: white;
+    transition: color 0.3s;
+}
+.social-icons i:hover {
+    color: var(--primary-purple);
+}
+.support-btn {
+    background: transparent;
+    border: 1px solid #555;
+    color: #eee;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+.support-btn:hover {
+    border-color: var(--primary-purple);
+    color: white;
+    background: rgba(123, 31, 162, 0.1);
+}
+/* ===================================== */
+/* 4. تنسيقات قسم المدونة (Blog Section) */
+/* ===================================== */
+
+.blog-container {
+    padding: 20px 15px;
+    background-color: #f0f0f0; /* خلفية خفيفة */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.blog-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 420px; /* لتحديد عرض البطاقات في المنتصف */
+}
+
+.blog-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+}
+
+/* --- 4.1. البطاقة التمهيدية (العلوية) --- */
+
+.blog-intro-card {
+    padding: 0;
+    /* لإلغاء الخلفية البيضاء وجعلها شفافة للهيدر */
+    box-shadow: none; 
+    background: none;
+}
+
+.card-image-header {
+    /* تنسيق الخلفية التي تحمل الصورة في البطاقة الأولى */
+    background-size: cover;
+    background-position: center;
+    min-height: 150px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    border-radius: 20px;
+    position: relative;
+}
+
+.card-image-header p {
+    /* تنسيق النص داخل البطاقة العلوية */
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: right;
+    margin: 0;
+    line-height: 1.5;
+    /* تطبيق تأثير شبه شفاف على الصورة لتوضيح النص */
+    background-color: rgba(0, 0, 0, 0.3); 
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* --- 4.2. بطاقات المقالات (البنفسجية) --- */
+
+/* ===================================== */
+/* 4.2. بطاقات المقالات (البنفسجية) - التعديل على الصور */
+/* ===================================== */
+
+.blog-article-card {
+    /* ... الأنماط السابقة ... */
+    background-color: var(--primary-purple);
+    padding: 20px;
+    color: white;
+}
+
+.article-image-container {
+    /* **التعديل الأول: إلغاء الخلفية البيضاء وجعلها مربعة** */
+    background-color: transparent; /* إزالة الخلفية البيضاء */
+    width: 120px;
+    height: 120px;
+    /* إزالة الدائرة (إذا كانت الأيقونة نفسها مربعة) */
+    border-radius: 0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px auto;
+}
+
+.article-icon-img {
+    /* **التعديل الثاني: التأكد من أن الصورة نفسها مربعة وتملأ الحاوية** */
+    width: 100%; /* اجعل الصورة تملأ عرض الحاوية (120px) */
+    height: 100%; /* اجعل الصورة تملأ طول الحاوية (120px) */
+    object-fit: contain; /* تضمن أن الصورة تظهر كاملة داخل الحجم المربع دون قص */
+    border-radius: 0; /* تأكد من أنها مربعة وليست دائرية */
+    max-width: none; /* إلغاء أي قيود سابقة */
+    max-height: none;
+}
+
+.article-title {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.article-snippet {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    padding: 0 5px;
+    color: #fefefe;
+}
+
+.read-more-btn {
+    /* زر "اقرأ المزيد" - برتقالي */
+    background-color: var(--primary-orange);
+    color: white;
+    font-weight: bold;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.read-more-btn:hover {
+    background-color: #e57e00;
+}
+/*
+ * تنسيقات صفحة إنشاء الحساب النهائية (مطابقة للصورة ومتجاوبة)
+ */
+
+/* 1. التنسيقات العامة للحجم والتجاوب */
+.register-page-container {
+    padding: 0;
+    /* لجعل البطاقة تغطي العرض بشكل جيد على الهاتف */
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* 2. بطاقة النموذج (الخلفية البنفسجية) */
+.register-card-wrapper {
+    background: var(--primary-purple, #6a1b9a); /* البنفسجي الغامق */
+    border-radius: 0;
+    box-shadow: none;
+    padding: 20px 0; /* بادينغ عمودي للنموذج بالكامل */
+}
+
+/* 3. العناوين */
+.register-header-title {
+    padding: 0 20px 10px; /* بادينغ جانبي ليتوسط النص */
+    margin-top: 0; 
+    text-align: center;
+}
+
+.register-header-title .main-title-header {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.register-header-title .main-title-sub {
+    font-size: 0.9rem;
+    color: #f0f0f0;
+    margin: 0;
+}
+
+/* 4. النموذج والحقول */
+.register-form {
+    padding: 10px 20px 20px 20px;
+    text-align: right; 
+}
+
+/* التسميات (Labels) */
+.register-form .input-label {
+    display: block;
+    font-weight: 600;
+    color: white; /* اللون الأبيض */
+    margin-bottom: 5px;
+    font-size: 1rem;
+    text-align: right;
+    width: 100%;
+}
+
+/* مجموعة الإدخال (العنصر الأب الذي يحتوي على الأيقونة والحقل) */
+.input-group-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+/* الأيقونة البنفسجية داخل الحقل */
+.register-form .input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-purple, #6a1b9a); 
+    font-size: 1.2rem;
+    z-index: 2; /* لضمان ظهورها فوق الحقل */
+}
+
+/* حقل الإدخال نفسه (الخلفية البيضاء) */
+.register-form .auth-input {
+    background: white; 
+    color: var(--primary-purple, #6a1b9a); 
+    padding: 12px 15px 12px 15px;
+    padding-right: 45px; /* مسافة للأيقونة */
+    border: none;
+    border-radius: 10px; /* حدود مستديرة كما في الصورة */
+    height: 50px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.register-form .auth-input::placeholder {
+    color: #a0a0a0;
+    font-size: 0.95rem;
+}
+
+/* 5. تنسيق حقل الهاتف (المقسم) */
+.phone-input-row {
+    margin-bottom: 15px;
+}
+
+/* فصل تسمية الهاتف والرمز على سطر واحد */
+.phone-label-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.phone-code-label {
+    margin-right: 20%; /* مسافة مقابلة لحجم مربع الرمز تقريباً */
+}
+
+.phone-input-group {
+    /* عكس الترتيب ليتوافق مع RTL (الرمز على اليمين) */
+    flex-direction: row-reverse;
+}
+
+.phone-field-wrapper {
+    flex-grow: 1;
+    position: relative;
+}
+
+.phone-input {
+    /* تأكد من إزالة أي حدود مستديرة إضافية عند الاتصال بمربع الرمز */
+    border-radius: 10px; 
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    padding-left: 15px;
+}
+
+.country-code-select-wrapper {
+    /* مربع الرمز */
+    width: 80px; /* حجم ثابت للرمز */
+    flex-shrink: 0;
+    height: 50px;
+}
+
+.country-code-select {
+    appearance: none; /* إزالة تنسيق المتصفح الافتراضي */
+    background-color: white;
+    color: var(--primary-purple, #6a1b9a);
+    font-weight: bold;
+    font-size: 1.2rem; /* حجم النص والعلم */
+    height: 100%;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    padding: 0 5px;
+    text-align: center;
+    /* لجعل السهم يظهر على اليمين عند استخدام select */
+    direction: ltr; 
+}
+
+/* 6. زر إنشاء الحساب والرابط السفلي */
+.register-submit-btn {
+    width: 100%;
+    margin-top: 20px;
+    height: 55px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 10px;
+    background-color: var(--primary-orange, #ff6b00);
+}
+
+.form-links-register-footer {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.form-links-register-footer .switch-link-text {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.form-links-register-footer .switch-tab-link {
+    color: var(--primary-orange, #ff6b00);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: inline; /* لجعله يظهر بجانب النص */
+}
+
+/* 7. التجاوب - لضمان المظهر على الشاشات الكبيرة */
+@media (min-width: 576px) {
+    .register-card-wrapper {
+        border-radius: 20px;
+        margin: 20px auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .register-page-container {
+        padding: 20px;
+    }
+}
+/*
+ * تنسيقات صفحة الخدمات (مطابقة للصورة)
+ */
+
+.services-page-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.services-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.services-header .main-title-header {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-purple, #6a1b9a);
+}
+
+.platform-section {
+    margin-bottom: 30px;
+}
+
+.platform-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-purple, #6a1b9a);
+    text-align: right;
+    margin-bottom: 5px;
+}
+
+.platform-sub-title {
+    font-size: 0.95rem;
+    color: #666;
+    text-align: right;
+    margin-bottom: 15px;
+}
+
+/* 1. رأس الجدول (الخلفية الفاتحة) */
+.services-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background-color: #f0f0f0; 
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #333;
+    text-align: right;
+}
+
+.services-table-header .package-col { width: 15%; text-align: right; }
+.services-table-header .desc-col { width: 45%; text-align: right; padding-right: 5px; }
+.services-table-header .price-col { width: 20%; text-align: center; }
+.services-table-header .btn-col { width: 20%; text-align: center; }
+
+/* 2. بطاقة الخدمة (الخلفية البنفسجية) */
+.service-package-card {
+    display: flex;
+    align-items: center;
+    background: var(--primary-purple, #6a1b9a); 
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    color: white;
+}
+
+.package-name {
+    /* عمود الباكدج */
+    width: 15%;
+    font-weight: 700;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 0.95rem;
+}
+
+.package-description {
+    /* عمود الوصف */
+    width: 45%;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    padding: 0 5px; 
+    text-align: right;
+    font-weight: 500;
+}
+
+.package-price {
+    /* عمود السعر */
+    width: 20%;
+    font-weight: 800;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.package-btn {
+    /* زر "المزيد" البرتقالي */
+    width: 20%;
+    display: block;
+    padding: 5px 0;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 30px; /* مستدير بالكامل */
+    background-color: var(--primary-orange, #ff6b00);
+    color: white;
+    text-decoration: none;
+    flex-shrink: 0;
+}

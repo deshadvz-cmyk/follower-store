@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدخال الرمز - Followers Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+     <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/assets/css/pages/enter-code.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+    <main class="register-page-container">
+        
+        <div class="main-title-section enter-code-header">
+            <h1 class="main-title-header">ادخال الرمز</h1>
+            <p class="main-title-sub">من فضلك أدخل الستة أرقام التي أرسلناها إلى رقمك.</p>
+        </div>
+        
+        <div class="code-card-wrapper">
+            
+            <div class="message-icon-box">
+                 <span class="code-graphic">XX-</span>
+            </div>
+            
+            <form action="/project/code-success.html" method="GET">
+                
+                <h2 class="code-title">ادخال الرمز</h2>
+                
+                <div class="code-input-group">
+                    <input type="text" maxlength="1" class="code-digit">
+                    <input type="text" maxlength="1" class="code-digit">
+                    <input type="text" maxlength="1" class="code-digit">
+                    <input type="text" maxlength="1" class="code-digit" value="2" readonly> 
+                    <input type="text" maxlength="1" class="code-digit" value="7" readonly>
+                    <input type="text" maxlength="1" class="code-digit" value="9" readonly>
+                </div>
+
+                <p class="code-info">
+                    تم ارسال الكود الى 0408*******<br>
+                    <a href="forgot-password.html">تعديل رقم الهاتف</a>
+                </p>
+                
+                <p class="code-info" style="margin-bottom: 30px;">
+                    سيتم اعادة الارسال خلال 50 ثانيه
+                </p>
+                
+                <button type="submit" class="submit-btn orange-bg-btn register-submit-btn enter-code-submit-btn">التالي</button>
+                
+            </form>
+        </div>
+    </main>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>شحن الرصيد - Followers Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+     <link rel="icon" type="image/png" href="/images/logo.png">
+    <link rel="stylesheet" href="/assets/css/style.css"> 
+    <link rel="stylesheet" href="/assets/css/pages/rechage.css"> 
+</head>
+<body>
+    
+   <header class="main-header">
+        <div class="logo-area">
+            <button class="menu-btn navbar-toggler" type="button" 
+                    data-bs-toggle="offcanvas" data-bs-target="#customDarkOffcanvas" aria-controls="customDarkOffcanvas">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span class="store-name">Followers Store</span>
+        </div>
+        
+        <div class="profile-icon">
+            <img src="/images/logo-header.png" alt="Profile Icon">
+        </div>
+    </header>
+<div class="offcanvas offcanvas-end custom-sidebar" tabindex="-1" id="customDarkOffcanvas" aria-labelledby="customDarkOffcanvasLabel">
+        
+    <div class="offcanvas-header custom-offcanvas-header">
+        <h5 class="offcanvas-title" id="customDarkOffcanvasLabel">القائمة الرئيسية</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    
+    <div class="offcanvas-body p-0 d-flex flex-column">
+         <ul class="navbar-nav custom-nav-list flex-grow-1">
+                <li class="nav-item"><a class="nav-link" href="/index.html">تسجيل الدخول</a></li>
+                <li class="nav-item"><a class="nav-link" href="/project/singup.html">إنشاء الحساب</a></li>
+                <li class="nav-item"><a class="nav-link" href="/project/services.html">الخدمات</a></li>
+                <li class="nav-item"><a class="nav-link" href="/project/blog.html">مدونة</a></li>
+                <li class="nav-item"><a class="nav-link" href="/project/notifications.html">الإشعارات</a></li>
+                <li class="nav-item"><a class="nav-link" href="/project/rechage.html">الرصيد</a></li>
+                <li class="nav-item"><a class="nav-link" href="/project/terms.html">شروط الخدمة</a></li>
+                <li class="nav-item"><a class="nav-link" href="/project/privacy.html">سياسة الخصوصية</a></li>
+                <li class="nav-item"><a class="nav-link" href="/project/account-management.html">إدارة الحساب</a></li>
+            </ul>
+        <div class="sidebar-footer-input p-3 mt-auto">
+            <label for="pass-input" class="form-label">أدخل كلمة المرور الخاصة بك</label>
+            <input type="password" id="pass-input" class="form-control" placeholder="******">
+            <button class="btn btn-sm w-100 mt-2 sidebar-footer-btn">تأكيد</button>
+        </div>
+    </div>
+</div>
+
+<main>
+    <div class="page-content">
+        <h2 class="page-title">شحن الرصيد</h2>
+        
+        <div class="balance-card">
+            <h3>الرصيد الحالي:</h3>
+            <div class="balance-amount">
+                <span>250 $</span>
+                <span class="balance-icon"><i class="fas fa-wallet"></i></span>
+            </div>
+        </div>
+
+        <div class="payment-logos">
+        <div class="pay-logo big-logo">
+            <i class="fab fa-google-pay" style="color:#000; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fab fa-cc-mastercard" style="color:#eb001b; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fab fa-cc-visa" style="color:#1a1f71; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fas fa-dollar-sign" style="color:#6772e5; font-size:1.8rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fab fa-cc-paypal" style="color:#003087; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo">
+            <i class="fab fa-cc-apple-pay" style="color:#000; font-size:2rem;"></i>
+        </div>
+        
+        <div class="pay-logo big-logo pay-circle-icon">
+            <i class="fas fa-money-check-alt" style="color:#555; font-size:1.8rem;"></i>
+        </div>
+
+        <div class="pay-logo big-logo">
+            <i class="fas fa-waveform" style="color:#000; font-size:1.8rem;"></i>
+        </div>
+
+
+        <div class="pay-logo small-logo skrill-bg">
+            <i class="fas fa-s" style="color:white; font-size:1.5rem;"></i>
+        </div>
+        
+        <div class="pay-logo small-logo trustly-bg">
+            <i class="fas fa-t" style="color:white; font-size:1.5rem;"></i>
+        </div>
+        
+        <div class="pay-logo small-logo payoneer-bg">
+            <i class="fas fa-p" style="color:white; font-size:1.5rem;"></i>
+        </div>
+        
+    </div>
+        
+        <div class="nav-buttons">
+            <button class="nav-btn inactive-log" id="log-btn">سجل المدفوعات</button>
+            <button class="nav-btn active-charge" id="charge-btn">شحن رصيد</button>
+        </div>
+
+        <div class="charge-form-section" id="charge-section">
+            <div class="form-group">
+                <label for="payment-method" class="form-label">طريقة الدفع:</label>
+                <select id="payment-method" class="form-select">
+                    <option value="vodafone">عملاء مصر: محافظ الكترونية</option>
+                    <option value="paypal">PayPal</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="amount" class="form-label">المبلغ USD:</label>
+                <input type="number" id="amount" class="form-input" placeholder="0">
+                <p class="input-info">الحد الأدنى للشحن 10 $</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="bonus" class="form-label">بعد البونص:</label>
+                <input type="text" id="bonus" class="form-input" value="0" readonly>
+            </div>
+            
+            <button class="main-charge-btn">دفع</button>
+        </div>
+        
+        <div class="payment-log-section" id="log-section">
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>رقم العملية</th>
+                        <th>المبلغ</th>
+                        <th>طريقة الدفع</th>
+                        <th>التاريخ</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="log-row">
+                        <td data-label="رقم العملية">1</td>
+                        <td data-label="المبلغ">10$</td>
+                        <td data-label="طريقة الدفع">vodafone cash</td>
+                        <td data-label="التاريخ">11/25/2025</td>
+                        <td data-label="الحالة">
+                            <span class="log-status-badge">مكتمل</span>
+                        </td>
+                    </tr>
+                    <tr class="log-row">
+                        <td data-label="رقم العملية">2</td>
+                        <td data-label="المبلغ">100$</td>
+                        <td data-label="طريقة الدفع">instapay</td>
+                        <td data-label="التاريخ">1/12/2024</td>
+                        <td data-label="الحالة">
+                            <span class="log-status-badge">جاري التنفيذ</span>
+                        </td>
+                    </tr>
+                    <tr class="log-row">
+                        <td data-label="رقم العملية">3</td>
+                        <td data-label="المبلغ">140$</td>
+                        <td data-label="طريقة الدفع">paypal</td>
+                        <td data-label="التاريخ">6/23/2023</td>
+                        <td data-label="الحالة">
+                            <span class="log-status-badge">جاري التنفيذ</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+</main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="/js/main.js"></script>
+    <script src="/js/pages/rechage.js"></script>
+</body>
+</html>

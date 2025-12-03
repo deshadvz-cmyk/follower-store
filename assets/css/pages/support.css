@@ -1,0 +1,229 @@
+
+    /* **************************************** */
+    /* CSS Variables: الألوان الأساسية           */
+    /* **************************************** */
+    :root {
+        --primary-purple: #7b1fa2; /* بنفسجي غامق */
+        --light-purple: #a872cc;
+        --white: #ffffff;
+        --bubble-user: #7b1fa2; /* لون رسالة المستخدم */
+        --bubble-support: #f0f0f0; /* لون رسالة الدعم */
+        --text-dark: #333;
+        --input-border: #ccc;
+        --radius-bubble: 15px;
+    }
+
+    /* **************************************** */
+    /* التنسيق العام وخلفية الصفحة             */
+    /* **************************************** */
+    
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: 'Cairo', sans-serif;
+        direction: rtl;
+        overflow: hidden; /* لمنع ظهور شريط التمرير للصفحة بالكامل */
+    }
+
+    /* خلفية الدردشة (تحاكي التموجات البنفسجية الفاتحة) */
+    .chat-container {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--white);
+        /* ******************************************** */
+        /* يمكنك استبدال هذا التدرج بصورة الخلفية المرفقة */
+        /* ******************************************** */
+        background-image: linear-gradient(135deg, rgba(253, 250, 255, 0.5) 0%, rgba(255, 255, 255, 0.8) 100%), 
+                          url('assets/images/wavy-bg.png'); /* افترض وجود صورة للخلفية */
+        background-size: cover;
+    }
+
+    /* **************************************** */
+    /* الـ Header العلوي (مطابق لتصميم Support)  */
+    /* **************************************** */
+    .chat-header {
+        background-color: var(--primary-purple);
+        color: var(--white);
+        padding: 10px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    .header-left, .header-right {
+        display: flex;
+        align-items: center;
+        font-size: 1.2em;
+    }
+    
+    .header-left a {
+        color: var(--white);
+        margin-left: 15px;
+        font-size: 1.5em; /* أكبر لأيقونة الرجوع */
+    }
+    
+    .header-right i {
+        margin-right: 20px;
+        cursor: pointer;
+    }
+
+    .header-title {
+        font-size: 1.3em;
+        font-weight: 700;
+        flex-grow: 1; /* للسماح للعنوان بالتوسط قدر الإمكان */
+        text-align: center;
+    }
+
+    /* **************************************** */
+    /* منطقة الرسائل (Chat Area)              */
+    /* **************************************** */
+    .chat-messages {
+        flex-grow: 1;
+        padding: 15px;
+        overflow-y: auto; /* للسماح بالتمرير داخل منطقة الرسائل */
+        padding-bottom: 70px; /* مسافة لشريط الإدخال الثابت */
+    }
+
+    .message-row {
+        display: flex;
+        margin-bottom: 20px;
+        align-items: flex-start;
+    }
+
+    .avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        margin-top: 5px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .avatar.support {
+        order: 1; /* ترتيب أيقونة الدعم في اليمين */
+        margin-right: 10px;
+        /* استخدم صورة رمزية افتراضية أو اتركها بيضاء */
+        background-image: url('assets/images/support-icon.png'); 
+    }
+    .avatar.user {
+        order: 2; /* ترتيب أيقونة المستخدم في اليسار */
+        margin-left: 10px;
+        /* خلفية أيقونة المستخدم (كما في الصورة) */
+        background-color: var(--primary-purple);
+        background-image: url('assets/images/user-icon.png');
+    }
+    
+    .bubble-content {
+        max-width: 80%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* فقاعات الدردشة (الأنماط والحواف مطابقة للصورة) */
+    .chat-bubble {
+        padding: 10px 15px;
+        line-height: 1.4;
+        font-size: 0.9em;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        position: relative;
+    }
+    
+    /* رسالة الدعم (رمادي فاتح/أبيض) */
+    .support .chat-bubble {
+        background-color: var(--bubble-support);
+        color: var(--text-dark);
+        border-radius: var(--radius-bubble) var(--radius-bubble) var(--radius-bubble) 5px;
+        align-self: flex-start;
+        order: 2;
+    }
+
+    /* رسالة المستخدم (بنفسجي ساطع) */
+    .user .chat-bubble {
+        background-color: var(--bubble-user);
+        color: var(--white);
+        border-radius: var(--radius-bubble) var(--radius-bubble) 5px var(--radius-bubble);
+        align-self: flex-end;
+        order: 1;
+    }
+
+    .message-row.support {
+        justify-content: flex-end; /* رسائل الدعم إلى اليمين */
+    }
+    .message-row.user {
+        justify-content: flex-start; /* رسائل المستخدم إلى اليسار */
+    }
+
+    /* الإيموجي والعناصر الإضافية */
+    .emoji-tray {
+        font-size: 1.5em;
+        margin-top: 5px;
+        display: flex;
+        gap: 5px;
+    }
+
+    /* حالة الكتابة */
+    .typing-status {
+        font-size: 0.8em;
+        color: var(--primary-purple);
+        font-weight: 600;
+        margin-top: 5px;
+        padding-right: 5px;
+        text-align: right;
+    }
+
+    /* **************************************** */
+    /* شريط الإدخال الثابت في الأسفل           */
+    /* **************************************** */
+    .chat-input-area {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--white);
+        padding: 10px 15px;
+        box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        z-index: 10;
+    }
+
+    .input-field {
+        flex-grow: 1;
+        background-color: #f7f7f7;
+        border: 1px solid var(--input-border);
+        border-radius: 25px;
+        padding: 10px 15px;
+        font-size: 1em;
+        color: var(--text-dark);
+        margin: 0 10px;
+        outline: none;
+    }
+    
+    .icon-microphone, .icon-send {
+        color: var(--primary-purple);
+        font-size: 1.5em;
+        cursor: pointer;
+    }
+    
+    .icon-send {
+        margin-right: 5px;
+    }
+
+    /* تخطيطات الهاتف */
+    @media (max-width: 480px) {
+        .chat-header {
+            padding: 8px 10px;
+        }
+        .header-title {
+            font-size: 1.1em;
+        }
+        .chat-messages {
+            padding: 10px;
+        }
+        .chat-input-area {
+            padding: 8px 10px;
+        }
+    }

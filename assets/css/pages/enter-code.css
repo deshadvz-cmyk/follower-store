@@ -1,0 +1,104 @@
+
+        /* التنسيقات الخاصة بالصفحة */
+        .enter-code-header {
+            text-align: center;
+            padding: 20px;
+        }
+        .enter-code-header .main-title-header {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-purple, #6a1b9a);
+            margin-bottom: 5px;
+        }
+        .enter-code-header .main-title-sub {
+            font-size: 1rem;
+            color: #555;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* تنسيق البطاقة البنفسجية (التي تحتوي على الرمز والحقول) */
+        .code-card-wrapper {
+            background: var(--primary-purple, #6a1b9a);
+            border-radius: 30px; /* حواف ناعمة ودائرية */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px 30px; /* بادينغ داخلي واسع */
+            max-width: 400px;
+            margin: 0 auto 40px;
+            width: 90%;
+        }
+
+        /* أيقونة الرسالة الكبيرة والمطابقة للتصميم */
+        .message-icon-box {
+            background-color: #7b439c; /* بنفسجي أفتح كخلفية */
+            width: 120px;
+            height: 120px;
+            border-radius: 20px; /* حواف ناعمة للأيقونة */
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        /* تصميم الرمز X X - داخل الأيقونة */
+        .message-icon-box .code-graphic {
+             font-size: 60px;
+             color: white;
+             font-weight: 700;
+             line-height: 1;
+             /* تعديل بسيط لتمثيل الرمز XX- */
+             letter-spacing: -5px; 
+             transform: translateY(5px);
+        }
+        
+        /* تنسيق حقول إدخال الرمز المكونة من 6 مربعات */
+        .code-input-group {
+            display: flex;
+            justify-content: center;
+            direction: ltr; /* لجعل المربعات من اليسار لليمين */
+            gap: 8px; /* مسافة بين المربعات */
+            margin-bottom: 30px;
+        }
+        .code-input-group .code-digit {
+            width: 45px; /* حجم أوسع قليلاً */
+            height: 55px; /* ارتفاع أكبر */
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px; /* حواف ناعمة للمربعات */
+            background: white;
+            color: var(--primary-purple, #6a1b9a);
+        }
+        /* العنوان الفرعي داخل البطاقة */
+        .code-title {
+            color: white; 
+            font-size: 1.2rem; 
+            font-weight: 700;
+            text-align: center; 
+            margin-bottom: 20px;
+        }
+        
+        /* تنسيق نصوص المعلومات السفلية */
+        .code-info {
+            text-align: center;
+            color: white;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .code-info a {
+            color: var(--primary-orange, #ff6b00);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* تنسيق زر التالي */
+        .enter-code-submit-btn {
+            margin-top: 35px; 
+            height: 60px; 
+            font-size: 1.3rem; 
+            border-radius: 15px; /* حواف ناعمة للزر */
+            font-weight: 700;
+        }

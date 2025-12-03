@@ -1,0 +1,17 @@
+        .page-content { padding: 20px 15px; background: var(--bg-light-gradient); min-height: 100vh; direction: rtl; }
+        .page-title { font-size: 1.7em; font-weight: 800; text-align: center; color: var(--primary-purple); margin-bottom: 30px; }
+        .read-all-action { text-align: center; margin-bottom: 35px; }
+        .cta-button { background: var(--orange-gradient); color: var(--white); padding: 10px 30px; border: none; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.95em; box-shadow: 0 5px 15px rgba(255,127,0,0.5); cursor: pointer; }
+        .notification-section { margin-bottom: 25px; }
+        .section-title { font-size: 1.15em; font-weight: 700; color: var(--text-dark); text-align: right; margin-bottom: 15px; padding-right: 5px; }
+        .notification-item { background-color: var(--white); border-radius: var(--radius-md); padding: 15px; margin-bottom: 12px; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: relative; transition: all 0.2s ease; }
+        .notification-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .notification-item::after { content: ''; position: absolute; top: 0; right: 0; width: 6px; height: 100%; border-top-right-radius: var(--radius-md); border-bottom-right-radius: var(--radius-md); }
+        .cancelled-note::after { background-color: #e74c3c; }
+        .approved-note::after { background-color: var(--highlight-green); }
+        .notification-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .time { color: var(--light-purple); font-size: 0.85em; }
+        .status-tag { font-weight: 700; padding: 3px 8px; font-size: 0.75em; border-radius: 5px; }
+        .status-tag.cancelled { background-color: #e74c3c; color: var(--white); }
+        .status-tag.approved { background-color: var(--highlight-green); color: var(--white); }
+        .notification-text { color: var(--text-dark); font-size: 0.95em; line-height: 1.4; text-align: right; padding-right: 10px; }
